@@ -1,0 +1,18 @@
+{
+  "name": "Gaben Kvantor",
+  "short_name": "Kvantor",
+  "description": "Személyre szabható mértékegység és valuta átváltó",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "ikon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
