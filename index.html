@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#0f172a">
   <title>Gaben Kvantor</title>
   <link rel="manifest" href="manifest.json">
-  <!-- iPhone kezdőképernyő ikon hivatkozások -->
   <link rel="icon" type="image/jpeg" href="ikon.jpg">
   <link rel="apple-touch-icon" href="ikon.jpg">
   <link rel="apple-touch-icon" sizes="180x180" href="ikon.jpg">
@@ -115,7 +114,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
     }
 
     .unit-card {
@@ -180,210 +178,7 @@
       border-radius: 8px;
     }
 
-    .editor-panel {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .editor-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .editor-row button {
-      flex: 1;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal h3 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-
-    .modal p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .modal input {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .modal input:focus {
-      border-color: var(--accent);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-           /* Vizuális Kis Tudástár kártya */
     .guide-card {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .guide-legend {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .legend-mul {
-      color: #4ade80;
-    }
-
-    .legend-div {
-      color: #38bdf8;
-    }
-
-    .chain-scroll {
-      overflow-x: auto;
-      padding: 6px 0;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .chain-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-width: max-content;
-      margin: 0 auto;
-      gap: 4px;
-    }
-
-    .chain-box {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--text);
-      min-width: 44px;
-      text-align: center;
-    }
-
-    .chain-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 54px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .step-mul {
-      color: #4ade80;
-      margin-bottom: 2px;
-    }
-
-    .step-arrows {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-    }
-
-    .step-div {
-      color: #38bdf8;
-      margin-top: 2px;
-    }
-
-    .guide-examples {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .example-pill {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .guide-text {
-      white-space: pre-line;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-    }
-
-      .modal textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-      resize: vertical;
-      min-height: 90px;
-      font-family: inherit;
-    }
-
-    .modal textarea:focus {
-      border-color: var(--accent);
-    }
-          .guide-card {
       margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -487,6 +282,96 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .guide-text {
+      white-space: pre-line;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .editor-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-row button {
+      flex: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .modal input, .modal textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .modal textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .modal input:focus, .modal textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -500,7 +385,6 @@
   </header>
 
   <div class="categories" id="categoriesContainer"></div>
-  <div class="units-list" id="unitsContainer"></div>
   <div class="units-list" id="unitsContainer"></div>
   <div id="guideContainer"></div>
 
@@ -533,7 +417,7 @@
   </div>
 
 <script>
-    const DEFAULT_DATA = [
+  const DEFAULT_DATA = [
     {
       id: 'time',
       name: 'Idő',
@@ -675,7 +559,6 @@
       ]
     }
   ];
-
   const STORAGE_KEY = 'gaben_kvantor_data_v1';
   let categories = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
   let activeCatId = categories[0].id;
@@ -784,20 +667,19 @@
 
       unitsContainer.appendChild(card);
     });
-     renderGuide(cat);
+
+    renderGuide(cat);
   }
 
-   function renderGuide(cat) {
+  function renderGuide(cat) {
     const guideContainer = document.getElementById('guideContainer');
     guideContainer.innerHTML = '';
 
-    // 1. Ha beépített vizuális lépcsősor van hozzá:
     if (cat.visualGuide) {
       const vg = cat.visualGuide;
       const card = document.createElement('div');
       card.className = 'guide-card';
 
-      // Felső jelmagyarázat (zöld vs. kék)
       const legend = document.createElement('div');
       legend.className = 'guide-legend';
       legend.innerHTML = `
@@ -806,7 +688,6 @@
       `;
       card.appendChild(legend);
 
-      // Lépcsősor nyilakkal
       const scrollWrap = document.createElement('div');
       scrollWrap.className = 'chain-scroll';
       const row = document.createElement('div');
@@ -841,7 +722,6 @@
       scrollWrap.appendChild(row);
       card.appendChild(scrollWrap);
 
-      // Példák alul
       if (vg.examples && vg.examples.length) {
         const exWrap = document.createElement('div');
         exWrap.className = 'guide-examples';
@@ -858,7 +738,6 @@
       return;
     }
 
-    // 2. Saját kategóriák (szöveges megjegyzés marad)
     if (!cat.guide && !editMode) return;
 
     const card = document.createElement('div');
@@ -884,26 +763,6 @@
     card.appendChild(body);
     guideContainer.appendChild(card);
   }
-
-  function openEditGuideModal(cat) {
-    const mTextarea = document.getElementById('modalTextarea');
-    mTextarea.style.display = 'block';
-    mTextarea.placeholder = 'Írd ide a váltószámokat vagy szabályokat...';
-    mTextarea.value = cat.guide || '';
-
-    openModal(
-      `Tudástár: ${cat.name}`,
-      'Írj rövid összefoglalót vagy puskát ehhez a kategóriához:',
-      '', '', '', '', '', '',
-      () => {
-        cat.guide = mTextarea.value.trim();
-        mTextarea.style.display = 'none';
-        saveData();
-        renderGuide(cat);
-      }
-    );
-  }
-
   function handleConversion(cat, sourceUnit, rawValue) {
     const cleanStr = rawValue.replace(',', '.').trim();
     const inputs = document.querySelectorAll('.unit-input');
@@ -961,6 +820,7 @@
   const mIn1 = document.getElementById('modalInput1');
   const mIn2 = document.getElementById('modalInput2');
   const mIn3 = document.getElementById('modalInput3');
+  const mTextarea = document.getElementById('modalTextarea');
   let modalCallback = null;
 
   function openModal(title, desc, p1, p2, p3, v1 = '', v2 = '', v3 = '', onSave) {
@@ -973,12 +833,19 @@
     modalBackdrop.classList.add('open');
   }
 
-    document.getElementById('modalCancel').onclick = () => {
-    document.getElementById('modalTextarea').style.display = 'none';
+  document.getElementById('modalCancel').onclick = () => {
+    mTextarea.style.display = 'none';
+    modalBackdrop.classList.remove('open');
+  };
+
+  document.getElementById('modalSave').onclick = () => {
+    if (modalCallback) modalCallback(mIn1.value.trim(), mIn2.value.trim(), mIn3.value.replace(',', '.').trim());
+    mTextarea.style.display = 'none';
     modalBackdrop.classList.remove('open');
   };
 
   function openAddCategoryModal() {
+    mTextarea.style.display = 'none';
     openModal(
       'Új kategória',
       'Add meg a kategória nevét és az alapegységét (szorzója 1 lesz, pl. Euró / EUR).',
@@ -1007,6 +874,7 @@
   }
 
   document.getElementById('addUnitBtn').onclick = () => {
+    mTextarea.style.display = 'none';
     const cat = categories.find(c => c.id === activeCatId);
     openModal(
       `Új egység: ${cat.name}`,
@@ -1031,6 +899,7 @@
   };
 
   function openEditUnitModal(cat, unit) {
+    mTextarea.style.display = 'none';
     openModal(
       `Szerkesztés: ${unit.name}`,
       `Módosítsd az adatokat! (1 ${cat.baseName} = mennyi ${unit.symbol}?)`,
@@ -1048,6 +917,22 @@
         unit.factor = factor;
         saveData();
         renderUnits();
+      }
+    );
+  }
+
+  function openEditGuideModal(cat) {
+    mTextarea.style.display = 'block';
+    mTextarea.placeholder = 'Írd ide a váltószámokat vagy szabályokat...';
+    mTextarea.value = cat.guide || '';
+    openModal(
+      `Megjegyzés: ${cat.name}`,
+      'Írj rövid összefoglalót ehhez a kategóriához:',
+      '', '', '', '', '', '',
+      () => {
+        cat.guide = mTextarea.value.trim();
+        saveData();
+        renderGuide(cat);
       }
     );
   }
@@ -1083,7 +968,7 @@
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-       reader.onload = (ev) => {
+    reader.onload = (ev) => {
       try {
         const imported = JSON.parse(ev.target.result);
         if (Array.isArray(imported) && imported.length > 0) {
@@ -1122,4 +1007,3 @@
 </script>
 </body>
 </html>
-
