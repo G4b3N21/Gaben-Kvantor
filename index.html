@@ -383,6 +383,110 @@
     .modal textarea:focus {
       border-color: var(--accent);
     }
+          .guide-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-mul {
+      color: #4ade80;
+    }
+
+    .legend-div {
+      color: #38bdf8;
+    }
+
+    .chain-scroll {
+      overflow-x: auto;
+      padding: 6px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chain-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-width: max-content;
+      margin: 0 auto;
+      gap: 4px;
+    }
+
+    .chain-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .chain-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .step-mul {
+      color: #4ade80;
+      margin-bottom: 2px;
+    }
+
+    .step-arrows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-div {
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    .guide-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .example-pill {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
   </style>
 </head>
 <body>
