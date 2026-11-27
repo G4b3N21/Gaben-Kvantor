@@ -256,35 +256,118 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: 6px;
-        /* Kis Tudástár kártya */
+           /* Vizuális Kis Tudástár kártya */
     .guide-card {
       margin-top: 16px;
-      background: rgba(30, 41, 59, 0.5);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .legend-mul {
+      color: #4ade80;
+    }
+
+    .legend-div {
+      color: #38bdf8;
+    }
+
+    .chain-scroll {
+      overflow-x: auto;
+      padding: 6px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chain-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-width: max-content;
+      margin: 0 auto;
+      gap: 4px;
+    }
+
+    .chain-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .chain-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .step-mul {
+      color: #4ade80;
+      margin-bottom: 2px;
+    }
+
+    .step-arrows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-div {
+      color: #38bdf8;
+      margin-top: 2px;
+    }
+
+    .guide-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .example-pill {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .guide-text {
+      white-space: pre-line;
       font-size: 0.88rem;
       line-height: 1.45;
       color: var(--text-muted);
     }
 
-    .guide-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .guide-text {
-      white-space: pre-line;
-    }
-
-    .modal textarea {
+      .modal textarea {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -346,13 +429,17 @@
   </div>
 
 <script>
-   const DEFAULT_DATA = [
+    const DEFAULT_DATA = [
     {
       id: 'time',
       name: 'Idő',
       type: 'linear',
       baseName: 'Másodperc (s)',
-      guide: '1 perc = 60 mp  |  1 óra = 60 perc (3600 mp)\n1 nap = 24 óra (86 400 mp)  |  1 hét = 7 nap\nTipp: Kisebb egységből nagyobba (mp → óra) osztunk, nagyobbból kisebbe szorzunk.',
+      visualGuide: {
+        units: ['hét', 'nap', 'óra', 'perc', 'mp'],
+        steps: ['7', '24', '60', '60'],
+        examples: ['2 hét = 14 nap', '3 nap = 72 óra', '2 óra = 120 perc', '600 mp = 10 perc']
+      },
       units: [
         { id: 's', name: 'Másodperc', symbol: 's', factor: 1 },
         { id: 'min', name: 'Perc', symbol: 'min', factor: 1 / 60 },
@@ -366,7 +453,11 @@
       name: 'Hossz',
       type: 'linear',
       baseName: 'Méter (m)',
-      guide: '1 km = 1000 m\n1 m = 10 dm = 100 cm = 1000 mm\nTipp: A m → dm → cm → mm lépéseknél mindig 10-zel szorzunk vagy osztunk.',
+      visualGuide: {
+        units: ['km', 'm', 'dm', 'cm', 'mm'],
+        steps: ['1000', '10', '10', '10'],
+        examples: ['3 km = 3000 m', '5 m = 50 dm', '8 dm = 80 cm', '7 cm = 70 mm']
+      },
       units: [
         { id: 'mm', name: 'Milliméter', symbol: 'mm', factor: 1000 },
         { id: 'cm', name: 'Centiméter', symbol: 'cm', factor: 100 },
@@ -380,12 +471,17 @@
       name: 'Tömeg',
       type: 'linear',
       baseName: 'Gramm (g)',
-      guide: '1 t = 1000 kg  |  1 kg = 100 dkg = 1000 g\n1 dkg = 10 g  |  1 g = 1000 mg\nTipp: 1 kg-ban 100 deka van, 1 dekában pedig 10 gramm.',
+      visualGuide: {
+        units: ['t', 'q', 'kg', 'dkg', 'g', 'mg'],
+        steps: ['10', '100', '100', '10', '1000'],
+        examples: ['2 t = 20 q', '5 q = 500 kg', '7 kg = 7000 g', '3 g = 3000 mg']
+      },
       units: [
         { id: 'mg', name: 'Milligramm', symbol: 'mg', factor: 1000 },
         { id: 'g', name: 'Gramm', symbol: 'g', factor: 1 },
         { id: 'dkg', name: 'Dekagramm', symbol: 'dkg', factor: 0.1 },
         { id: 'kg', name: 'Kilogramm', symbol: 'kg', factor: 0.001 },
+        { id: 'q', name: 'Mázsa', symbol: 'q', factor: 0.00001 },
         { id: 't', name: 'Tonna', symbol: 't', factor: 0.000001 }
       ]
     },
@@ -394,7 +490,11 @@
       name: 'Térfogat',
       type: 'linear',
       baseName: 'Liter (l)',
-      guide: '1 l = 10 dl = 100 cl = 1000 ml\n1 liter = 1 dm³  |  1 ml = 1 cm³  |  1 m³ = 1000 liter\nTipp: A köbméter és köbdeciméter között 1000 a váltószám (3 nulla)!',
+      visualGuide: {
+        units: ['m³', 'l (dm³)', 'dl', 'cl', 'ml (cm³)'],
+        steps: ['1000', '10', '10', '10'],
+        examples: ['2 m³ = 2000 dm³', '4 l = 40 dl', '3 dl = 30 cl', '2 l = 2000 ml']
+      },
       units: [
         { id: 'ml', name: 'Milliliter', symbol: 'ml', factor: 1000 },
         { id: 'cl', name: 'Centiliter', symbol: 'cl', factor: 100 },
@@ -410,7 +510,11 @@
       name: 'Terület',
       type: 'linear',
       baseName: 'Négyzetméter (m²)',
-      guide: '1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm²\n1 ha (hektár) = 100 a (ár) = 10 000 m²\nTipp: A négyzet miatt minden lépésnél 100-zal (két nullával!) számolunk.',
+      visualGuide: {
+        units: ['km²', 'ha', 'a', 'm²', 'dm²', 'cm²', 'mm²'],
+        steps: ['100', '100', '100', '100', '100', '100'],
+        examples: ['2 km² = 200 ha', '3 ha = 30 000 m²', '5 m² = 500 dm²', '7 cm² = 700 mm²']
+      },
       units: [
         { id: 'mm2', name: 'Négyzetmm', symbol: 'mm²', factor: 1000000 },
         { id: 'cm2', name: 'Négyzetcm', symbol: 'cm²', factor: 10000 },
@@ -426,7 +530,11 @@
       name: 'Adat',
       type: 'linear',
       baseName: 'Bájt (B)',
-      guide: '1 KB = 1024 B  |  1 MB = 1024 KB\n1 GB = 1024 MB  |  1 TB = 1024 GB\nTipp: Informatika órán a kettes számrendszer miatt 1024 a váltószám.',
+      visualGuide: {
+        units: ['TB', 'GB', 'MB', 'KB', 'B'],
+        steps: ['1024', '1024', '1024', '1024'],
+        examples: ['1 TB = 1024 GB', '2 GB = 2048 MB', '5 MB = 5120 KB']
+      },
       units: [
         { id: 'b', name: 'Bájt', symbol: 'B', factor: 1 },
         { id: 'kb', name: 'Kilobájt', symbol: 'KB', factor: 1 / 1024 },
@@ -440,7 +548,11 @@
       name: 'Sebesség',
       type: 'linear',
       baseName: 'Méter/mp (m/s)',
-      guide: 'm/s → km/h: szorozd meg 3,6-tal\nkm/h → m/s: oszd el 3,6-tal\nMiért? Mert 1 óra = 3600 mp, 1 km = 1000 m (3600 / 1000 = 3,6).',
+      visualGuide: {
+        units: ['m/s', 'km/h'],
+        steps: ['3,6'],
+        examples: ['10 m/s = 36 km/h', '20 m/s = 72 km/h', '90 km/h = 25 m/s']
+      },
       units: [
         { id: 'ms', name: 'Méter / mp', symbol: 'm/s', factor: 1 },
         { id: 'kmh', name: 'Kilométer / óra', symbol: 'km/h', factor: 3.6 }
@@ -451,7 +563,7 @@
       name: 'Hőmérséklet',
       type: 'temp',
       baseName: 'Celsius',
-      guide: 'Kelvin (K) = °C + 273,15  (0 K az abszolút nulla fok)\nFahrenheit (°F) = (°C × 1,8) + 32\nTipp: A víz 0 °C-on fagy meg és 100 °C-on forr fel.',
+      guide: 'Kelvin (K) = °C + 273,15  (0 K az abszolút nulla fok)\nFahrenheit (°F) = (°C × 1,8) + 32\nPéldák: 0 °C = 273,15 K = 32 °F  |  100 °C = 373,15 K = 212 °F',
       units: [
         { id: 'c', name: 'Celsius', symbol: '°C', factor: 1 },
         { id: 'f', name: 'Fahrenheit', symbol: '°F', factor: 1 },
@@ -571,19 +683,86 @@
      renderGuide(cat);
   }
 
-  function renderGuide(cat) {
+   function renderGuide(cat) {
     const guideContainer = document.getElementById('guideContainer');
     guideContainer.innerHTML = '';
 
-    // Ha nincs szöveg és nem vagyunk szerkesztő módban, ne foglaljon helyet
+    // 1. Ha beépített vizuális lépcsősor van hozzá:
+    if (cat.visualGuide) {
+      const vg = cat.visualGuide;
+      const card = document.createElement('div');
+      card.className = 'guide-card';
+
+      // Felső jelmagyarázat (zöld vs. kék)
+      const legend = document.createElement('div');
+      legend.className = 'guide-legend';
+      legend.innerHTML = `
+        <span class="legend-mul">Nagyobbról kisebbre: × (szorzunk) ➔</span>
+        <span class="legend-div">⬅ Kisebbről nagyobbra: : (osztunk)</span>
+      `;
+      card.appendChild(legend);
+
+      // Lépcsősor nyilakkal
+      const scrollWrap = document.createElement('div');
+      scrollWrap.className = 'chain-scroll';
+      const row = document.createElement('div');
+      row.className = 'chain-row';
+
+      vg.units.forEach((u, idx) => {
+        const box = document.createElement('div');
+        box.className = 'chain-box';
+        box.textContent = u;
+        row.appendChild(box);
+
+        if (idx < vg.steps.length) {
+          const stepVal = vg.steps[idx];
+          const stepDiv = document.createElement('div');
+          stepDiv.className = 'chain-step';
+          stepDiv.innerHTML = `
+            <span class="step-mul">× ${stepVal}</span>
+            <div class="step-arrows">
+              <svg width="44" height="22" viewBox="0 0 44 22">
+                <path d="M 4 8 Q 22 1 38 8" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+                <polyline points="35,4 39,8 34,10" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 40 14 Q 22 21 6 14" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                <polyline points="9,18 5,14 10,12" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="step-div">: ${stepVal}</span>
+          `;
+          row.appendChild(stepDiv);
+        }
+      });
+
+      scrollWrap.appendChild(row);
+      card.appendChild(scrollWrap);
+
+      // Példák alul
+      if (vg.examples && vg.examples.length) {
+        const exWrap = document.createElement('div');
+        exWrap.className = 'guide-examples';
+        vg.examples.forEach(ex => {
+          const pill = document.createElement('span');
+          pill.className = 'example-pill';
+          pill.textContent = ex;
+          exWrap.appendChild(pill);
+        });
+        card.appendChild(exWrap);
+      }
+
+      guideContainer.appendChild(card);
+      return;
+    }
+
+    // 2. Saját kategóriák (szöveges megjegyzés marad)
     if (!cat.guide && !editMode) return;
 
     const card = document.createElement('div');
     card.className = 'guide-card';
 
     const header = document.createElement('div');
-    header.className = 'guide-header';
-    header.innerHTML = `<span>Hogyan számoljuk?</span>`;
+    header.className = 'guide-legend';
+    header.innerHTML = `<span style="color: var(--accent);">MEGJEGYZÉS</span>`;
 
     if (editMode) {
       const editBtn = document.createElement('button');
@@ -595,7 +774,7 @@
 
     const body = document.createElement('div');
     body.className = 'guide-text';
-    body.textContent = cat.guide || 'Még nincs megjegyzés ehhez a kategóriához. Kattints a Szerkesztés gombra a hozzáadáshoz!';
+    body.textContent = cat.guide || 'Még nincs megjegyzés ehhez a kategóriához.';
 
     card.appendChild(header);
     card.appendChild(body);
