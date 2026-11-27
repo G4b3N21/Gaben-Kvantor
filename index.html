@@ -256,6 +256,49 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: 6px;
+        /* Kis Tudástár kártya */
+    .guide-card {
+      margin-top: 16px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .guide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .guide-text {
+      white-space: pre-line;
+    }
+
+    .modal textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      resize: vertical;
+      min-height: 90px;
+      font-family: inherit;
+    }
+
+    .modal textarea:focus {
+      border-color: var(--accent);
     }
   </style>
 </head>
@@ -271,6 +314,8 @@
 
   <div class="categories" id="categoriesContainer"></div>
   <div class="units-list" id="unitsContainer"></div>
+  <div class="units-list" id="unitsContainer"></div>
+  <div id="guideContainer"></div>
 
   <div class="editor-panel" id="editorPanel" style="display: none;">
     <div class="editor-row">
@@ -292,6 +337,7 @@
       <input type="text" id="modalInput1" placeholder="">
       <input type="text" id="modalInput2" placeholder="">
       <input type="text" id="modalInput3" inputmode="decimal" placeholder="">
+      <textarea id="modalTextarea" placeholder="" style="display: none;"></textarea>
       <div class="modal-actions">
         <button id="modalCancel">Mégse</button>
         <button id="modalSave" class="active">Mentés</button>
@@ -300,12 +346,13 @@
   </div>
 
 <script>
-  const DEFAULT_DATA = [
+   const DEFAULT_DATA = [
     {
       id: 'time',
       name: 'Idő',
       type: 'linear',
       baseName: 'Másodperc (s)',
+      guide: '1 perc = 60 mp  |  1 óra = 60 perc (3600 mp)\n1 nap = 24 óra (86 400 mp)  |  1 hét = 7 nap\nTipp: Kisebb egységből nagyobba (mp → óra) osztunk, nagyobbból kisebbe szorzunk.',
       units: [
         { id: 's', name: 'Másodperc', symbol: 's', factor: 1 },
         { id: 'min', name: 'Perc', symbol: 'min', factor: 1 / 60 },
@@ -319,6 +366,7 @@
       name: 'Hossz',
       type: 'linear',
       baseName: 'Méter (m)',
+      guide: '1 km = 1000 m\n1 m = 10 dm = 100 cm = 1000 mm\nTipp: A m → dm → cm → mm lépéseknél mindig 10-zel szorzunk vagy osztunk.',
       units: [
         { id: 'mm', name: 'Milliméter', symbol: 'mm', factor: 1000 },
         { id: 'cm', name: 'Centiméter', symbol: 'cm', factor: 100 },
@@ -332,6 +380,7 @@
       name: 'Tömeg',
       type: 'linear',
       baseName: 'Gramm (g)',
+      guide: '1 t = 1000 kg  |  1 kg = 100 dkg = 1000 g\n1 dkg = 10 g  |  1 g = 1000 mg\nTipp: 1 kg-ban 100 deka van, 1 dekában pedig 10 gramm.',
       units: [
         { id: 'mg', name: 'Milligramm', symbol: 'mg', factor: 1000 },
         { id: 'g', name: 'Gramm', symbol: 'g', factor: 1 },
@@ -345,6 +394,7 @@
       name: 'Térfogat',
       type: 'linear',
       baseName: 'Liter (l)',
+      guide: '1 l = 10 dl = 100 cl = 1000 ml\n1 liter = 1 dm³  |  1 ml = 1 cm³  |  1 m³ = 1000 liter\nTipp: A köbméter és köbdeciméter között 1000 a váltószám (3 nulla)!',
       units: [
         { id: 'ml', name: 'Milliliter', symbol: 'ml', factor: 1000 },
         { id: 'cl', name: 'Centiliter', symbol: 'cl', factor: 100 },
@@ -360,6 +410,7 @@
       name: 'Terület',
       type: 'linear',
       baseName: 'Négyzetméter (m²)',
+      guide: '1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm²\n1 ha (hektár) = 100 a (ár) = 10 000 m²\nTipp: A négyzet miatt minden lépésnél 100-zal (két nullával!) számolunk.',
       units: [
         { id: 'mm2', name: 'Négyzetmm', symbol: 'mm²', factor: 1000000 },
         { id: 'cm2', name: 'Négyzetcm', symbol: 'cm²', factor: 10000 },
@@ -375,6 +426,7 @@
       name: 'Adat',
       type: 'linear',
       baseName: 'Bájt (B)',
+      guide: '1 KB = 1024 B  |  1 MB = 1024 KB\n1 GB = 1024 MB  |  1 TB = 1024 GB\nTipp: Informatika órán a kettes számrendszer miatt 1024 a váltószám.',
       units: [
         { id: 'b', name: 'Bájt', symbol: 'B', factor: 1 },
         { id: 'kb', name: 'Kilobájt', symbol: 'KB', factor: 1 / 1024 },
@@ -388,6 +440,7 @@
       name: 'Sebesség',
       type: 'linear',
       baseName: 'Méter/mp (m/s)',
+      guide: 'm/s → km/h: szorozd meg 3,6-tal\nkm/h → m/s: oszd el 3,6-tal\nMiért? Mert 1 óra = 3600 mp, 1 km = 1000 m (3600 / 1000 = 3,6).',
       units: [
         { id: 'ms', name: 'Méter / mp', symbol: 'm/s', factor: 1 },
         { id: 'kmh', name: 'Kilométer / óra', symbol: 'km/h', factor: 3.6 }
@@ -398,6 +451,7 @@
       name: 'Hőmérséklet',
       type: 'temp',
       baseName: 'Celsius',
+      guide: 'Kelvin (K) = °C + 273,15  (0 K az abszolút nulla fok)\nFahrenheit (°F) = (°C × 1,8) + 32\nTipp: A víz 0 °C-on fagy meg és 100 °C-on forr fel.',
       units: [
         { id: 'c', name: 'Celsius', symbol: '°C', factor: 1 },
         { id: 'f', name: 'Fahrenheit', symbol: '°F', factor: 1 },
@@ -405,6 +459,7 @@
       ]
     }
   ];
+
   const STORAGE_KEY = 'gaben_kvantor_data_v1';
   let categories = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
   let activeCatId = categories[0].id;
@@ -513,6 +568,57 @@
 
       unitsContainer.appendChild(card);
     });
+     renderGuide(cat);
+  }
+
+  function renderGuide(cat) {
+    const guideContainer = document.getElementById('guideContainer');
+    guideContainer.innerHTML = '';
+
+    // Ha nincs szöveg és nem vagyunk szerkesztő módban, ne foglaljon helyet
+    if (!cat.guide && !editMode) return;
+
+    const card = document.createElement('div');
+    card.className = 'guide-card';
+
+    const header = document.createElement('div');
+    header.className = 'guide-header';
+    header.innerHTML = `<span>Hogyan számoljuk?</span>`;
+
+    if (editMode) {
+      const editBtn = document.createElement('button');
+      editBtn.className = 'icon-btn';
+      editBtn.textContent = '✎ Jegyzet';
+      editBtn.onclick = () => openEditGuideModal(cat);
+      header.appendChild(editBtn);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'guide-text';
+    body.textContent = cat.guide || 'Még nincs megjegyzés ehhez a kategóriához. Kattints a Szerkesztés gombra a hozzáadáshoz!';
+
+    card.appendChild(header);
+    card.appendChild(body);
+    guideContainer.appendChild(card);
+  }
+
+  function openEditGuideModal(cat) {
+    const mTextarea = document.getElementById('modalTextarea');
+    mTextarea.style.display = 'block';
+    mTextarea.placeholder = 'Írd ide a váltószámokat vagy szabályokat...';
+    mTextarea.value = cat.guide || '';
+
+    openModal(
+      `Tudástár: ${cat.name}`,
+      'Írj rövid összefoglalót vagy puskát ehhez a kategóriához:',
+      '', '', '', '', '', '',
+      () => {
+        cat.guide = mTextarea.value.trim();
+        mTextarea.style.display = 'none';
+        saveData();
+        renderGuide(cat);
+      }
+    );
   }
 
   function handleConversion(cat, sourceUnit, rawValue) {
@@ -584,9 +690,8 @@
     modalBackdrop.classList.add('open');
   }
 
-  document.getElementById('modalCancel').onclick = () => modalBackdrop.classList.remove('open');
-  document.getElementById('modalSave').onclick = () => {
-    if (modalCallback) modalCallback(mIn1.value.trim(), mIn2.value.trim(), mIn3.value.replace(',', '.').trim());
+    document.getElementById('modalCancel').onclick = () => {
+    document.getElementById('modalTextarea').style.display = 'none';
     modalBackdrop.classList.remove('open');
   };
 
