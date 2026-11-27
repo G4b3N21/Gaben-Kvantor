@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gaben Kvantor">
+  <meta name="theme-color" content="#0f172a">
+  <title>Gaben Kvantor</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- iPhone kezdőképernyő ikon hivatkozások -->
+  <link rel="icon" type="image/jpeg" href="ikon.jpg">
+  <link rel="apple-touch-icon" href="ikon.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="ikon.jpg">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0 12px 0;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-btn {
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+    }
+
+    .cat-add-btn {
+      border-style: dashed;
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .units-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .unit-card.focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .unit-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 90px;
+    }
+
+    .unit-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .unit-symbol {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .unit-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      padding: 4px 0;
+    }
+
+    .unit-input::placeholder {
+      color: #475569;
+    }
+
+    .edit-controls {
+      display: flex;
+      gap: 6px;
+      margin-left: 6px;
+    }
+
+    .icon-btn {
+      padding: 6px 9px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .editor-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-row button {
+      flex: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .modal input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .modal input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand"><span>Gaben</span> Kvantor</div>
+    <div class="header-actions">
+      <button id="clearBtn" title="Mezők törlése">C</button>
+      <button id="editModeBtn">Szerkesztés</button>
+    </div>
+  </header>
+
+  <div class="categories" id="categoriesContainer"></div>
+  <div class="units-list" id="unitsContainer"></div>
+
+  <div class="editor-panel" id="editorPanel" style="display: none;">
+    <div class="editor-row">
+      <button id="addUnitBtn" class="active">+ Új egység ide</button>
+      <button id="deleteCatBtn" class="danger">Kategória törlése</button>
+    </div>
+    <div class="editor-row">
+      <button id="exportBtn">Export (JSON)</button>
+      <button id="importBtn">Import (JSON)</button>
+      <button id="resetBtn" class="danger">Alaphelyzet</button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display: none;">
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Cím</h3>
+      <p id="modalDesc"></p>
+      <input type="text" id="modalInput1" placeholder="">
+      <input type="text" id="modalInput2" placeholder="">
+      <input type="text" id="modalInput3" inputmode="decimal" placeholder="">
+      <div class="modal-actions">
+        <button id="modalCancel">Mégse</button>
+        <button id="modalSave" class="active">Mentés</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const DEFAULT_DATA = [
+    {
+      id: 'time',
+      name: 'Idő',
+      type: 'linear',
+      baseName: 'Másodperc (s)',
+      units: [
+        { id: 's', name: 'Másodperc', symbol: 's', factor: 1 },
+        { id: 'min', name: 'Perc', symbol: 'min', factor: 1 / 60 },
+        { id: 'h', name: 'Óra', symbol: 'h', factor: 1 / 3600 },
+        { id: 'd', name: 'Nap', symbol: 'd', factor: 1 / 86400 },
+        { id: 'w', name: 'Hét', symbol: 'w', factor: 1 / 604800 }
+      ]
+    },
+    {
+      id: 'length',
+      name: 'Hossz',
+      type: 'linear',
+      baseName: 'Méter (m)',
+      units: [
+        { id: 'mm', name: 'Milliméter', symbol: 'mm', factor: 1000 },
+        { id: 'cm', name: 'Centiméter', symbol: 'cm', factor: 100 },
+        { id: 'dm', name: 'Deciméter', symbol: 'dm', factor: 10 },
+        { id: 'm', name: 'Méter', symbol: 'm', factor: 1 },
+        { id: 'km', name: 'Kilométer', symbol: 'km', factor: 0.001 }
+      ]
+    },
+    {
+      id: 'mass',
+      name: 'Tömeg',
+      type: 'linear',
+      baseName: 'Gramm (g)',
+      units: [
+        { id: 'mg', name: 'Milligramm', symbol: 'mg', factor: 1000 },
+        { id: 'g', name: 'Gramm', symbol: 'g', factor: 1 },
+        { id: 'dkg', name: 'Dekagramm', symbol: 'dkg', factor: 0.1 },
+        { id: 'kg', name: 'Kilogramm', symbol: 'kg', factor: 0.001 },
+        { id: 't', name: 'Tonna', symbol: 't', factor: 0.000001 }
+      ]
+    },
+    {
+      id: 'volume',
+      name: 'Térfogat',
+      type: 'linear',
+      baseName: 'Liter (l)',
+      units: [
+        { id: 'ml', name: 'Milliliter', symbol: 'ml', factor: 1000 },
+        { id: 'cl', name: 'Centiliter', symbol: 'cl', factor: 100 },
+        { id: 'dl', name: 'Deciliter', symbol: 'dl', factor: 10 },
+        { id: 'l', name: 'Liter', symbol: 'l', factor: 1 },
+        { id: 'cm3', name: 'Köbcentiméter', symbol: 'cm³', factor: 1000 },
+        { id: 'dm3', name: 'Köbdeciméter', symbol: 'dm³', factor: 1 },
+        { id: 'm3', name: 'Köbméter', symbol: 'm³', factor: 0.001 }
+      ]
+    },
+    {
+      id: 'area',
+      name: 'Terület',
+      type: 'linear',
+      baseName: 'Négyzetméter (m²)',
+      units: [
+        { id: 'mm2', name: 'Négyzetmm', symbol: 'mm²', factor: 1000000 },
+        { id: 'cm2', name: 'Négyzetcm', symbol: 'cm²', factor: 10000 },
+        { id: 'dm2', name: 'Négyzetdm', symbol: 'dm²', factor: 100 },
+        { id: 'm2', name: 'Négyzetméter', symbol: 'm²', factor: 1 },
+        { id: 'a', name: 'Ár', symbol: 'a', factor: 0.01 },
+        { id: 'ha', name: 'Hektár', symbol: 'ha', factor: 0.0001 },
+        { id: 'km2', name: 'Négyzetkm', symbol: 'km²', factor: 0.000001 }
+      ]
+    },
+    {
+      id: 'data',
+      name: 'Adat',
+      type: 'linear',
+      baseName: 'Bájt (B)',
+      units: [
+        { id: 'b', name: 'Bájt', symbol: 'B', factor: 1 },
+        { id: 'kb', name: 'Kilobájt', symbol: 'KB', factor: 1 / 1024 },
+        { id: 'mb', name: 'Megabájt', symbol: 'MB', factor: 1 / (1024 ** 2) },
+        { id: 'gb', name: 'Gigabájt', symbol: 'GB', factor: 1 / (1024 ** 3) },
+        { id: 'tb', name: 'Terabájt', symbol: 'TB', factor: 1 / (1024 ** 4) }
+      ]
+    },
+    {
+      id: 'speed',
+      name: 'Sebesség',
+      type: 'linear',
+      baseName: 'Méter/mp (m/s)',
+      units: [
+        { id: 'ms', name: 'Méter / mp', symbol: 'm/s', factor: 1 },
+        { id: 'kmh', name: 'Kilométer / óra', symbol: 'km/h', factor: 3.6 }
+      ]
+    },
+    {
+      id: 'temp',
+      name: 'Hőmérséklet',
+      type: 'temp',
+      baseName: 'Celsius',
+      units: [
+        { id: 'c', name: 'Celsius', symbol: '°C', factor: 1 },
+        { id: 'f', name: 'Fahrenheit', symbol: '°F', factor: 1 },
+        { id: 'k', name: 'Kelvin', symbol: 'K', factor: 1 }
+      ]
+    }
+  ];
+  const STORAGE_KEY = 'gaben_kvantor_data_v1';
+  let categories = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+  let activeCatId = categories[0].id;
+  let editMode = false;
+
+  const categoriesContainer = document.getElementById('categoriesContainer');
+  const unitsContainer = document.getElementById('unitsContainer');
+  const editModeBtn = document.getElementById('editModeBtn');
+  const editorPanel = document.getElementById('editorPanel');
+  const clearBtn = document.getElementById('clearBtn');
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+  }
+
+  function formatNumber(num) {
+    if (isNaN(num) || !isFinite(num)) return '';
+    const rounded = Math.round(num * 1000000) / 1000000;
+    return rounded.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 6 });
+  }
+
+  function renderCategories() {
+    categoriesContainer.innerHTML = '';
+    categories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn' + (cat.id === activeCatId ? ' active' : '');
+      btn.textContent = cat.name;
+      btn.onclick = () => {
+        activeCatId = cat.id;
+        renderCategories();
+        renderUnits();
+      };
+      categoriesContainer.appendChild(btn);
+    });
+
+    const addCatBtn = document.createElement('button');
+    addCatBtn.className = 'cat-btn cat-add-btn';
+    addCatBtn.textContent = '+ Új kategória';
+    addCatBtn.onclick = openAddCategoryModal;
+    categoriesContainer.appendChild(addCatBtn);
+  }
+
+  function renderUnits() {
+    unitsContainer.innerHTML = '';
+    const cat = categories.find(c => c.id === activeCatId);
+    if (!cat) return;
+
+    document.getElementById('addUnitBtn').style.display = cat.type === 'temp' ? 'none' : 'block';
+
+    cat.units.forEach((unit, index) => {
+      const card = document.createElement('div');
+      card.className = 'unit-card';
+
+      const info = document.createElement('div');
+      info.className = 'unit-info';
+      info.innerHTML = `
+        <span class="unit-name">${unit.name}</span>
+        <span class="unit-symbol">${unit.symbol}</span>
+      `;
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'decimal';
+      input.className = 'unit-input';
+      input.placeholder = '0';
+      input.dataset.unitId = unit.id;
+
+      input.addEventListener('focus', () => {
+        document.querySelectorAll('.unit-card').forEach(c => c.classList.remove('focused'));
+        card.classList.add('focused');
+      });
+
+      input.addEventListener('input', (e) => {
+        handleConversion(cat, unit, e.target.value);
+      });
+
+      card.appendChild(info);
+      card.appendChild(input);
+
+      if (editMode && cat.type !== 'temp') {
+        const controls = document.createElement('div');
+        controls.className = 'edit-controls';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'icon-btn';
+        editBtn.textContent = '✎';
+        editBtn.onclick = () => openEditUnitModal(cat, unit);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'icon-btn danger';
+        delBtn.textContent = '✕';
+        delBtn.onclick = () => {
+          if (cat.units.length <= 1) {
+            alert('Legalább egy egységnek maradnia kell!');
+            return;
+          }
+          cat.units.splice(index, 1);
+          saveData();
+          renderUnits();
+        };
+
+        controls.appendChild(editBtn);
+        controls.appendChild(delBtn);
+        card.appendChild(controls);
+      }
+
+      unitsContainer.appendChild(card);
+    });
+  }
+
+  function handleConversion(cat, sourceUnit, rawValue) {
+    const cleanStr = rawValue.replace(',', '.').trim();
+    const inputs = document.querySelectorAll('.unit-input');
+
+    if (cleanStr === '' || cleanStr === '-' || cleanStr === '.') {
+      inputs.forEach(inp => {
+        if (inp.dataset.unitId !== sourceUnit.id) inp.value = '';
+      });
+      return;
+    }
+
+    const val = parseFloat(cleanStr);
+    if (isNaN(val)) return;
+
+    if (cat.type === 'temp') {
+      let celsius = val;
+      if (sourceUnit.id === 'f') celsius = (val - 32) * 5 / 9;
+      if (sourceUnit.id === 'k') celsius = val - 273.15;
+
+      inputs.forEach(inp => {
+        const targetId = inp.dataset.unitId;
+        if (targetId === sourceUnit.id) return;
+        if (targetId === 'c') inp.value = formatNumber(celsius);
+        if (targetId === 'f') inp.value = formatNumber(celsius * 9 / 5 + 32);
+        if (targetId === 'k') inp.value = formatNumber(celsius + 273.15);
+      });
+    } else {
+      const baseValue = val / sourceUnit.factor;
+      inputs.forEach(inp => {
+        const targetId = inp.dataset.unitId;
+        if (targetId === sourceUnit.id) return;
+        const targetUnit = cat.units.find(u => u.id === targetId);
+        if (targetUnit) {
+          inp.value = formatNumber(baseValue * targetUnit.factor);
+        }
+      });
+    }
+  }
+
+  clearBtn.onclick = () => {
+    document.querySelectorAll('.unit-input').forEach(inp => inp.value = '');
+    document.querySelectorAll('.unit-card').forEach(c => c.classList.remove('focused'));
+  };
+
+  editModeBtn.onclick = () => {
+    editMode = !editMode;
+    editModeBtn.classList.toggle('active', editMode);
+    editorPanel.style.display = editMode ? 'flex' : 'none';
+    renderUnits();
+  };
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const mIn1 = document.getElementById('modalInput1');
+  const mIn2 = document.getElementById('modalInput2');
+  const mIn3 = document.getElementById('modalInput3');
+  let modalCallback = null;
+
+  function openModal(title, desc, p1, p2, p3, v1 = '', v2 = '', v3 = '', onSave) {
+    modalTitle.textContent = title;
+    modalDesc.textContent = desc;
+    mIn1.placeholder = p1; mIn1.value = v1; mIn1.style.display = p1 ? 'block' : 'none';
+    mIn2.placeholder = p2; mIn2.value = v2; mIn2.style.display = p2 ? 'block' : 'none';
+    mIn3.placeholder = p3; mIn3.value = v3; mIn3.style.display = p3 ? 'block' : 'none';
+    modalCallback = onSave;
+    modalBackdrop.classList.add('open');
+  }
+
+  document.getElementById('modalCancel').onclick = () => modalBackdrop.classList.remove('open');
+  document.getElementById('modalSave').onclick = () => {
+    if (modalCallback) modalCallback(mIn1.value.trim(), mIn2.value.trim(), mIn3.value.replace(',', '.').trim());
+    modalBackdrop.classList.remove('open');
+  };
+
+  function openAddCategoryModal() {
+    openModal(
+      'Új kategória',
+      'Add meg a kategória nevét és az alapegységét (szorzója 1 lesz, pl. Euró / EUR).',
+      'Kategória neve (pl. Valuta)',
+      'Alapegység neve (pl. Euró)',
+      'Jele (pl. EUR)',
+      '', '', '',
+      (catName, baseName, baseSymbol) => {
+        if (!catName || !baseName || !baseSymbol) return;
+        const newCat = {
+          id: 'cat_' + Date.now(),
+          name: catName,
+          type: 'linear',
+          baseName: `${baseName} (${baseSymbol})`,
+          units: [
+            { id: 'u_' + Date.now(), name: baseName, symbol: baseSymbol, factor: 1 }
+          ]
+        };
+        categories.push(newCat);
+        activeCatId = newCat.id;
+        saveData();
+        renderCategories();
+        renderUnits();
+      }
+    );
+  }
+
+  document.getElementById('addUnitBtn').onclick = () => {
+    const cat = categories.find(c => c.id === activeCatId);
+    openModal(
+      `Új egység: ${cat.name}`,
+      `Add meg, hogy 1 ${cat.baseName} mennyi ebből az egységből! (Pl. 365)`,
+      'Egység neve (pl. Forint)',
+      'Rövidítés / Jel (pl. Ft)',
+      `Mennyi 1 ${cat.baseName}?`,
+      '', '', '',
+      (name, symbol, factorStr) => {
+        const factor = parseFloat(factorStr);
+        if (!name || !symbol || isNaN(factor) || factor <= 0) return;
+        cat.units.push({
+          id: 'u_' + Date.now(),
+          name: name,
+          symbol: symbol,
+          factor: factor
+        });
+        saveData();
+        renderUnits();
+      }
+    );
+  };
+
+  function openEditUnitModal(cat, unit) {
+    openModal(
+      `Szerkesztés: ${unit.name}`,
+      `Módosítsd az adatokat! (1 ${cat.baseName} = mennyi ${unit.symbol}?)`,
+      'Egység neve',
+      'Rövidítés / Jel',
+      'Váltószám / Árfolyam',
+      unit.name,
+      unit.symbol,
+      String(unit.factor),
+      (name, symbol, factorStr) => {
+        const factor = parseFloat(factorStr);
+        if (!name || !symbol || isNaN(factor) || factor <= 0) return;
+        unit.name = name;
+        unit.symbol = symbol;
+        unit.factor = factor;
+        saveData();
+        renderUnits();
+      }
+    );
+  }
+
+  document.getElementById('deleteCatBtn').onclick = () => {
+    if (categories.length <= 1) {
+      alert('Az utolsó kategóriát nem törölheted!');
+      return;
+    }
+    const cat = categories.find(c => c.id === activeCatId);
+    if (confirm(`Biztosan törlöd a(z) "${cat.name}" kategóriát?`)) {
+      categories = categories.filter(c => c.id !== activeCatId);
+      activeCatId = categories[0].id;
+      saveData();
+      renderCategories();
+      renderUnits();
+    }
+  };
+
+  document.getElementById('exportBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(categories, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gaben-kvantor-mentes-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const importFile = document.getElementById('importFile');
+  document.getElementById('importBtn').onclick = () => importFile.click();
+  importFile.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+       reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (Array.isArray(imported) && imported.length > 0) {
+          categories = imported;
+          activeCatId = categories[0].id;
+          saveData();
+          renderCategories();
+          renderUnits();
+          alert('Sikeres importálás!');
+        }
+      } catch (err) {
+        alert('Hibás JSON fájl!');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  document.getElementById('resetBtn').onclick = () => {
+    if (confirm('Minden saját módosítás törlődik és visszaállnak az alapértelmezett kategóriák. Folytatod?')) {
+      categories = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      activeCatId = categories[0].id;
+      saveData();
+      renderCategories();
+      renderUnits();
+    }
+  };
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  renderCategories();
+  renderUnits();
+</script>
+</body>
+</html>
+
